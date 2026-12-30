@@ -1,6 +1,6 @@
 ---
-name: mc-explainer-linux
-description: Makes finished Minecraft explainer Shorts (30-70 s, real gameplay, a narrator) end to end in a Linux cloud session (no screen or GPU needed). Picks a topic players want, checks every fact (and proves the numbers in the game), writes and proofreads the script, then stages, acts and films every scene in Minecraft by itself with the Scene Engine mod and Flashback, places the cameras, and cuts the Short with Minecraft-font captions, whip pans, the real HUD and game sound. Use whenever the user wants a Minecraft Short, an explainer, a "perfect way to", "rarest", "with nothing", trap or escape video, says "/mc-explainer-linux", or asks for topic ideas, a script, a shot list or an edit for a Minecraft video, even if they don't say "skill".
+name: minecraft-videos
+description: Makes finished Minecraft explainer Shorts (30-70 s, real gameplay, a narrator) end to end in a Linux cloud session (no screen or GPU needed). Picks a topic players want, checks every fact (and proves the numbers in the game), writes and proofreads the script, then stages, acts and films every scene in Minecraft by itself with the Scene Engine mod and Flashback, places the cameras, and cuts the Short with Minecraft-font captions, whip pans, the real HUD and game sound. Use whenever the user wants a Minecraft Short, an explainer, a "perfect way to", "rarest", "with nothing", trap or escape video, says "/minecraft-videos", or asks for topic ideas, a script, a shot list or an edit for a Minecraft video, even if they don't say "skill".
 ---
 
 # Minecraft explainer Shorts, made by Claude
