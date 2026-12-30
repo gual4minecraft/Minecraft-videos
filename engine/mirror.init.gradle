@@ -1,0 +1,11 @@
+// Linux / cloud: Maven Central limits how much one address may download, and cloud machines share addresses (error 429).
+// Google's own mirror of Maven Central has the same files. Used by tools/scene.py on Linux.
+def MIRROR = 'https://maven-central.storage-download.googleapis.com/maven2/'
+beforeSettings { s ->
+	s.pluginManagement.repositories.all { r -> if (r instanceof MavenArtifactRepository && r.url.host in ['repo.maven.apache.org', 'repo1.maven.org']) r.url = new URI(MIRROR) }
+}
+allprojects { p ->
+	def go = { r -> if (r instanceof MavenArtifactRepository && r.url.host in ['repo.maven.apache.org', 'repo1.maven.org']) r.url = new URI(MIRROR) }
+	p.buildscript.repositories.all(go)
+	p.repositories.all(go)
+}
