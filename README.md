@@ -9,7 +9,7 @@ What's different from the original:
 - `engine/tools/edit.py`: word timings with Parakeet v3 (English, Portuguese and other European languages) instead of
   whisper.cpp; accented letters in captions; Linux font and game folders.
 - `engine/build.gradle`: the window size can be set. `FlashbackBridge.java`: never picks a GPU video encoder on Linux.
-- Knockback: `Knockback.java` and two mixins make every hit push its target (also `NoAI` mobs and people who are being
+- Knockback: `Knockback.java` and three mixins make every hit and explosion push its target (also `NoAI` mobs and people who are being
   walked), and `!hit` lets anyone hit anyone. `PovHudScale.java`: the HUD size no longer depends on the game's window.
 - `engine/mirror.init.gradle`: downloads libraries from Google's mirror of Maven Central (which limits cloud addresses).
 - `scripts/unpack.sh`: makes the working copy in `~/mc-explainer`.

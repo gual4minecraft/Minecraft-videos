@@ -48,8 +48,9 @@ Build the jar by itself with `./gradlew build` (-> `build/libs/`).
 
 ### Hits and knockback
 `!hit <attacker> <target> [damage] [sprint]` (either side: `player`, `tag:x`, `husk`, `husk#2`) is a real melee hit. Every
-push, from `!hit`, `attack` or a mob, now moves its target: `NoAI` mobs too (`Knockback.java` moves them with the game's own
-physics), and `!walkmob` / `!path` / `!loop` let go of whoever is hit. Logged as `hit` and `<label>.landed` (`pushed` in blocks).
+push, from `!hit`, `attack`, a mob or an explosion, now moves its target: `NoAI` mobs too (`Knockback.java` moves them with the game's own
+physics), and `!walkmob` / `!path` / `!loop` let go of whoever is hit. Logged as `hit` and `<label>.landed` (`pushed` in blocks; the player's
+is taken when they touch the ground, before the last bit of sliding). A blast throws the player equally far every time.
 
 ### Linux and cloud containers
 - `setup` installs Java 25, Xvfb, ffmpeg and Mesa with apt (as root); `setup --whisper` gets the Parakeet v3 speech model.

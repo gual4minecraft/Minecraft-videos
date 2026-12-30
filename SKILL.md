@@ -58,9 +58,9 @@ Word timings and captions work in Portuguese too (accented letters are drawn in 
 script (`"script"`), so names the speech model mishears ("creeper") are spelled right. `scripts/check_script.py` knows only
 English: in another language use its pace numbers, and check hedging, repeated openers and the hook yourself.
 
-### Fights and PvP
-Hits push people the way the game does, for everyone: the player, `people`, normal mobs and `NoAI` mobs. Read "Fights" in
-`references/plans.md` before writing a fight. Never fake a hit with a plain `damage` command: without an attacker the game
+### Fights, PvP and explosions
+Hits push people the way the game does, for everyone: the player, `people`, normal mobs and `NoAI` mobs. Read "Fights" and
+"Explosions" in `references/plans.md` before writing such a scene. Never fake a hit with a plain `damage` command: without an attacker the game
 gives no knockback.
 
 ## Before you start: ask three things (once, in one message)

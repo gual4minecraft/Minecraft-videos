@@ -126,3 +126,17 @@ python3 engine/tools/scene.py run plans/line03.json plans/line04.json
   them `attribute ... knockback_resistance base set 1`.
 - A first-person (`pov`) camera is thrown about with the player, so the smoothness check can report "lurch" at a hit or a
   fast turn: look at that second yourself. Tested example: `engine/plans/pvp_test.json`.
+
+## Explosions (TNT, creepers)
+- `"cmd": "summon tnt ~ ~ ~8 {fuse:20}"` (fuse in ticks), or a creeper: `data merge entity @e[tag=boom,limit=1] {ignited:1b}`
+  blows it up 30 ticks later. The moment of the blast is the event `tnt#1.gone` / `creeper#1.gone` (put `tnt` / `creeper`
+  in `"watch"`); then `<label>.landed` with `pushed` for everyone who was thrown.
+- Everyone is thrown the way the game does: the player, `people` (also in the middle of a `!walkmob`), normal and `NoAI` mobs.
+  Measured on flat ground: TNT 3 blocks away throws them 2.3 to 2.6 blocks, 1.5 blocks away about 3 blocks and 2 high;
+  a creeper 3 blocks away throws the player 1.8.
+- **To survive it:** people and mobs near TNT die otherwise. `effect give @e[type=mannequin] resistance infinite 4 true`
+  (an event at t=2, since people appear with the scene) keeps the red flash and the push, without the damage.
+- **The crater:** `gamerule mob_griefing false` stops a creeper's crater, not TNT's. For a blast without a crater, lay
+  a floor of obsidian. The set needs at least 4 blocks of depth where a crater is wanted.
+- The smoke hides everything for about a second: keep the camera 8 or more blocks away, to the side of the throw.
+  Tested example: `engine/plans/explosion_test.json`.

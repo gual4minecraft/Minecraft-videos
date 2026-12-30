@@ -19,8 +19,8 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * Makes every hit in a scene push its target like in normal play. The game works out the push itself (attack type,
- * knockback resistance, sprint hits, enchantments); the mixin KnockbackSeen reports it here, and this class makes sure
+ * Makes every hit and explosion in a scene push its target like in normal play. The game works out the push itself (attack type,
+ * knockback resistance, sprint hits, enchantments); the mixins KnockbackSeen and ExplosionPushSeen report it here, and this class makes sure
  * it is actually seen:
  *   - "NoAI" mobs: the game gives them the push but never moves them, so they're moved here with the game's own physics
  *   - anyone walked by !walkmob, !path or !loop: the walk lets go while they fly (walkmob goes on once they land; a
@@ -56,6 +56,14 @@ final class Knockback {
 		if (FLYING.containsKey(e.getUUID())) return;   // the extra push of a sprint hit, or a combo in the air: same flight
 		boolean floating = e.isNoGravity() || l.noCollision(e, e.getBoundingBox().move(0, -0.2, 0));
 		FLYING.put(e.getUUID(), new Knock(e, Director.sceneTick(), floating));
+	}
+
+	/** From ExplosionPushSeen. The player's push reaches the client twice: in full with the explosion itself, and a moment
+	 *  later as a speed the server has already slowed down. Which one wins is luck (0.7 to 2 blocks for the same creeper),
+	 *  so only the full one is sent. */
+	static void blast(LivingEntity e) {
+		if (e instanceof ServerPlayer p && Director.sceneRunning() && !p.isSpectator() && !(p.isCreative() && p.getAbilities().flying)) p.syncVelocity = false;
+		seen(e);
 	}
 
 	static void tick(int t) {

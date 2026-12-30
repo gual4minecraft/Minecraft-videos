@@ -1,0 +1,25 @@
+{
+  "name": "explosion_test",
+  "length": 260,
+  "player": {"pos": [0, 0, -8], "face": [0, 1, 0]},
+  "setup": [
+    "summon husk ~-3 ~ ~8 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[\"noai\"]}",
+    "summon husk ~3 ~ ~8 {Silent:1b,PersistenceRequired:1b,Tags:[\"ai\"],attributes:[{id:\"minecraft:movement_speed\",base:0}]}",
+    "summon creeper ~ ~ ~-5 {PersistenceRequired:1b,Rotation:[180f,0f],Tags:[\"boom\"],attributes:[{id:\"minecraft:movement_speed\",base:0}]}",
+    "effect give @e[type=husk] resistance infinite 4 true"
+  ],
+  "people": [{"id": "bob", "skin": false, "at": [0, 0, 11], "yaw": 180}, {"id": "ana", "skin": false, "at": [12, 0, 12], "yaw": 180}],
+  "events": [
+    {"t": 2, "cmd": "effect give @e[type=mannequin] resistance infinite 4 true"},
+    {"t": 20, "cmd": "summon tnt ~ ~ ~8 {fuse:20}", "id": "tnt1"},
+    {"t": 90, "cmd": "!walkmob tag:ana 12 0 0.12"},
+    {"t": 100, "cmd": "summon tnt ~12 ~ ~7 {fuse:20}", "id": "tnt2"},
+    {"t": 170, "cmd": "data merge entity @e[tag=boom,limit=1] {ignited:1b}", "id": "creeper_lit"}
+  ],
+  "watch": ["mannequin", "husk", "creeper", "tnt"],
+  "cameras": [
+    {"name": "tnt", "from": 0, "to": 90, "pos": [9, 3, 1], "look": [0, 1, 8.5], "fov": 65},
+    {"name": "walker", "from": 90, "to": 160, "pos": [4, 3, 0], "look": [12, 1, 8], "fov": 65},
+    {"name": "creeper", "from": 165, "to": 250, "pos": [8, 3, -14], "look": [0, 1, -7], "fov": 65}
+  ]
+}

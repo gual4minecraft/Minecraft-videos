@@ -23,6 +23,8 @@ public final class SceneEngine implements ClientModInitializer {
 	/** For the mixin KnockbackSeen (Knockback itself is package-private). */
 	public static void beforeKnock(net.minecraft.world.entity.LivingEntity e) { Knockback.before(e); }
 
+	public static void blasted(net.minecraft.world.entity.LivingEntity e) { Knockback.blast(e); }
+
 	public static int povHudScale() { return Exporter.povScale(); }
 
 	public static void knocked(net.minecraft.world.entity.LivingEntity e) { Knockback.seen(e); }
